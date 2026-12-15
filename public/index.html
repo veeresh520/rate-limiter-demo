@@ -30,7 +30,17 @@
       $('log').prepend(line);
     }
 
-    $('send').onclick = sendOne;
+    async function refreshStats() {
+      const s = await (await fetch('/stats')).json();
+      $('stats').textContent = JSON.stringify(s.counts, null, 2);
+    }
+
+    $('send').onclick = async () => { await sendOne(); refreshStats(); };
+    $('burst').onclick = async () => {
+      for (let i = 0; i < 20; i++) await sendOne();
+      refreshStats();
+    };
+    refreshStats();
   </script>
 </body>
 </html>
