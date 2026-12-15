@@ -2,6 +2,8 @@
 
 Five rate-limiting algorithms behind an Express API, with a live dashboard.
 
+![Dashboard](docs/dashboard.png)
+
 ## Algorithms
 
 | Algorithm | Memory per key | Allows boundary burst? | Smooth? | Notes |
