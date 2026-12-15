@@ -28,7 +28,7 @@ app.get(
     const limiter = limiters[req.params.algo];
     if (!limiter) return res.status(404).json({ error: 'unknown algorithm' });
     return rateLimit(limiter, {
-      keyFn: (r) => r.ip,
+      keyFn: (r) => r.query.user || r.ip,
       onResult: (result) => metrics.record(req.params.algo, result),
     })(req, res, next);
   },
