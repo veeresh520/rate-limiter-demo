@@ -18,5 +18,19 @@
   <button id="burst">Burst 20</button>
   <pre id="stats"></pre>
   <div id="log"></div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    async function sendOne() {
+      const res = await fetch(`/api/${$('algo').value}/ping?user=${encodeURIComponent($('user').value)}`);
+      const line = document.createElement('div');
+      line.textContent = `${new Date().toLocaleTimeString()}  status=${res.status}  remaining=${res.headers.get('X-RateLimit-Remaining')}`;
+      line.className = res.ok ? 'ok' : 'blocked';
+      $('log').prepend(line);
+    }
+
+    $('send').onclick = sendOne;
+  </script>
 </body>
 </html>
