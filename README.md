@@ -29,3 +29,17 @@ npm run bench
 - `GET /health`
 
 Config via env vars: `PORT`, `LIMIT`, `WINDOW_MS`.
+
+## Benchmarks
+
+One million `allow()` calls spread over 1000 keys (your numbers will differ by machine):
+
+```
+fixed    148 ms
+log      249 ms
+counter  245 ms
+token    170 ms
+leaky    165 ms
+```
+
+Sliding window log keeps one timestamp per request, so it uses the most memory and does the most work per call. Fixed window, token bucket and leaky bucket keep a couple of numbers per key, so they stay cheap.
