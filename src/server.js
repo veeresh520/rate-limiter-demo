@@ -3,9 +3,7 @@ const path = require('path');
 const { FixedWindow, SlidingWindowLog, SlidingWindowCounter, TokenBucket, LeakyBucket } = require('./limiters');
 const { rateLimit } = require('./middleware');
 const { Metrics } = require('./metrics');
-
-const LIMIT = 5;
-const WINDOW_MS = 10000;
+const { PORT, LIMIT, WINDOW_MS } = require('./config');
 
 const limiters = {
   fixed: new FixedWindow({ limit: LIMIT, windowMs: WINDOW_MS }),
@@ -37,5 +35,4 @@ app.get(
 
 app.get('/stats', (req, res) => res.json(metrics.snapshot()));
 
-const PORT = 3000;
 app.listen(PORT, () => console.log(`Listening on http://localhost:${PORT}`));
