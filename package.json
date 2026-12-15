@@ -8,5 +8,8 @@
     "test": "node --test",
     "bench": "node scripts/bench.js"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  }
 }
