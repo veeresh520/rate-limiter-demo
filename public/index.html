@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Rate Limiter Demo</title>
+</head>
+<body>
+  <h1>Rate Limiter Demo</h1>
+  <select id="algo">
+    <option value="fixed">Fixed window</option>
+    <option value="log">Sliding window log</option>
+    <option value="counter">Sliding window counter</option>
+    <option value="token">Token bucket</option>
+    <option value="leaky">Leaky bucket</option>
+  </select>
+  <input id="user" placeholder="user id" value="alice">
+  <button id="send">Send 1</button>
+  <button id="burst">Burst 20</button>
+  <pre id="stats"></pre>
+  <div id="log"></div>
+</body>
+</html>
