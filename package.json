@@ -1,0 +1,12 @@
+{
+  "name": "rate-limiter-demo",
+  "version": "1.0.0",
+  "description": "Rate limiting algorithms with a live demo dashboard",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "bench": "node scripts/bench.js"
+  },
+  "license": "MIT"
+}
